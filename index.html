@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-Day DSA Array Revision Sprint (42 Interview Problems)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(113, 113, 122, 0.55);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+    .timer-pulse {
+      animation: pulse-ring 1.6s infinite cubic-bezier(0.24, 0, 0.38, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen transition-colors duration-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Sticky Top Navigation & Time-Box Timer Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-purple-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-indigo-500/20">
+          arr[42]
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            7-Day DSA Array Revision Sprint
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">
+            14 Core Patterns &bull; 42 Company Interview Problems
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: 15m/25m Timer + Theme Toggle -->
+      <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+        <!-- Countdown Timer Widget -->
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-100/80 dark:bg-zinc-900/90 shadow-sm">
+          <div class="relative flex items-center justify-center w-2.5 h-2.5">
+            <span id="timer-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="timer-ring" class="hidden absolute inset-0 rounded-full bg-indigo-400 timer-pulse"></span>
+          </div>
+
+          <!-- 15m / 25m Mode Switcher -->
+          <div class="inline-flex rounded-lg bg-slate-200/80 dark:bg-zinc-800 p-0.5 text-[11px] font-mono">
+            <button id="mode-15-btn" onclick="setTimerMode(15)" class="px-1.5 py-0.5 rounded-md font-semibold bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-xs transition">
+              15m
+            </button>
+            <button id="mode-25-btn" onclick="setTimerMode(25)" class="px-1.5 py-0.5 rounded-md font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+              25m
+            </button>
+          </div>
+
+          <span id="timer-display" class="font-mono text-sm font-bold tracking-wider text-slate-800 dark:text-zinc-100 tabular-nums px-1">
+            15:00
+          </span>
+
+          <div class="flex items-center gap-1 pl-1.5 border-l border-slate-200 dark:border-zinc-800">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" title="Start / Pause Timer" class="p-1.5 rounded-lg text-slate-700 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-zinc-800 transition-colors">
+              <svg id="icon-play" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+              <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z" />
+              </svg>
+            </button>
+            <button onclick="resetTimer()" title="Reset Timer" class="p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-200/70 dark:hover:bg-zinc-800 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle color theme" title="Toggle Dark / Light Mode" class="p-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Overall Progress & Difficulty Breakdown Dashboard -->
+    <section class="rounded-2xl border border-slate-200 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Overall Sprint Progress</h2>
+            <span id="overall-badge" class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              0 / 42 Solved
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">
+            Time-box <strong class="text-slate-700 dark:text-zinc-200">15m</strong> (Easy/Medium) or <strong class="text-slate-700 dark:text-zinc-200">25m</strong> (Hard). Derive optimal complexity before viewing hints.
+          </p>
+        </div>
+
+        <!-- Difficulty Counters + Reset -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="diff-breakdown" class="flex items-center gap-2 text-xs font-mono">
+            <!-- Populated via JS -->
+          </div>
+          <span id="overall-percent" class="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white ml-1">0%</span>
+          <button onclick="openResetModal()" class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-500/30 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- Master Progress Bar -->
+      <div class="w-full h-3 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden p-0.5">
+        <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 transition-all duration-500 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- 7-Day Mini Progress Cards -->
+      <div id="day-mini-stats" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-zinc-800/80">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Day Navigation Tabs -->
+    <section class="space-y-3">
+      <div id="day-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Search Bar + Difficulty Filters + Expand All Hints -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Live Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search by title, LC #, or pattern (e.g. 'LC 42', 'Sliding', 'XOR')..."
+            class="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 text-sm font-bold">
+            &times;
+          </button>
+        </div>
+
+        <!-- Difficulty Filter Pills & Expand Hints -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="difficulty-filters" class="inline-flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+            <button data-diff="All" onclick="setDifficultyFilter('All')" class="diff-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all">All</button>
+            <button data-diff="Easy" onclick="setDifficultyFilter('Easy')" class="diff-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all">Easy</button>
+            <button data-diff="Medium" onclick="setDifficultyFilter('Medium')" class="diff-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all">Medium</button>
+            <button data-diff="Hard" onclick="setDifficultyFilter('Hard')" class="diff-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all">Hard</button>
+          </div>
+
+          <button id="toggle-hints-btn" onclick="toggleAllHints()" class="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span id="toggle-hints-label">Expand All Hints</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Checklist Container -->
+    <section id="checklist-container" class="space-y-8">
+      <!-- Populated dynamically via JS -->
+    </section>
+
+    <!-- High-Yield Interview Patterns Cheat Sheet -->
+    <section class="rounded-2xl border border-slate-200 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/50 p-5 sm:p-6">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+        High-Yield Company Interview Mental Triggers
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+          <div class="font-semibold text-indigo-600 dark:text-indigo-400 mb-1">1. Cyclic / Index Negation</div>
+          <p class="text-slate-600 dark:text-zinc-400">
+            Elements in <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">[1, N]</code> with <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">O(1)</code> space &rarr; use array indices as hash keys via sign negation or swapping to <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">nums[i] - 1</code>.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+          <div class="font-semibold text-indigo-600 dark:text-indigo-400 mb-1">2. Prefix + Hash Map</div>
+          <p class="text-slate-600 dark:text-zinc-400">
+            Contiguous subarray sum/XOR equals <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">K</code> with negatives &rarr; sliding window breaks; store prefix states in <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">unordered_map</code> seeded with <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">mp[0]=1</code>.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+          <div class="font-semibold text-indigo-600 dark:text-indigo-400 mb-1">3. Binary Search on Answer</div>
+          <p class="text-slate-600 dark:text-zinc-400">
+            "Minimize the maximum" or "Maximize the minimum" over a monotonic feasibility predicate <code class="font-mono text-[11px] px-1 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800">canFinish(mid)</code> &rarr; binary search the answer space.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800/80">
+          <div class="font-semibold text-indigo-600 dark:text-indigo-400 mb-1">4. Prefix + Suffix Fold</div>
+          <p class="text-slate-600 dark:text-zinc-400">
+            Need left & right context simultaneously without division (Product Except Self, Rain Water) &rarr; left pass into output array, fold right pass via scalar variable.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 shadow-2xl">
+      <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center mb-4">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">Reset all 42 problem checkboxes?</h3>
+      <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">
+        This will clear your solved progress across all 7 days. Your personal notes will remain intact unless cleared manually.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-colors">
+          Yes, Reset Checkboxes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-white border border-zinc-700 shadow-2xl text-xs font-medium max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping flex-shrink-0"></span>
+    <span id="toast-message">Time's up! Review the intuition hint, close editorial, and code cleanly from scratch.</span>
+    <button onclick="hideToast()" class="text-zinc-400 hover:text-white ml-2 text-base leading-none">&times;</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 7-DAY CURATED CURRICULUM (14 PATTERNS x 3 PROBLEMS = 42 PROBLEMS)
+    // =========================================================================
+    const SPRINT_DATA = [
+      {
+        day: 1,
+        shortTitle: "Day 1: 2-Ptr & DNF",
+        title: "Day 1: Two Pointers & Dutch National Flag",
+        subtitle: "In-place partitioning, sorted triplet search, and Boyer-Moore majority voting",
+        patterns: [
+          {
+            name: "Pattern 1: Two Pointers (Opposite & Same Direction)",
+            trigger: "Sorted arrays, pair/triplet target sums, or in-place element partitioning without extra space.",
+            problems: [
+              {
+                id: "lc-283",
+                code: "LC 283",
+                title: "Move Zeroes",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/move-zeroes/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Slow-fast write pointer in-place swap: maintain `writeIdx = 0` and swap `nums[writeIdx++]` with `nums[i]` whenever `nums[i] != 0` to preserve relative ordering in a single pass."
+              },
+              {
+                id: "lc-15",
+                code: "LC 15",
+                title: "3Sum",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/3sum/",
+                complexity: "Time: O(N²) | Space: O(1) aux",
+                intuition: "Sort + fix `i` + converging `left = i+1, right = n-1` pointers. Skip duplicate values for `i`, `left`, and `right` after finding a triplet summing to zero."
+              },
+              {
+                id: "lc-42",
+                code: "LC 42",
+                title: "Trapping Rain Water",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/trapping-rain-water/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Two pointers tracking `leftMax` and `rightMax`. Always advance the pointer with the smaller boundary (`height[l] <= height[r]`), adding `leftMax - height[l]` or `rightMax - height[r]`."
+              }
+            ]
+          },
+          {
+            name: "Pattern 2: Partitioning, DNF & Boyer-Moore Voting",
+            trigger: "3-way in-place partitioning or finding elements with frequency > ⌊N/2⌋ or > ⌊N/3⌋ in O(1) space.",
+            problems: [
+              {
+                id: "lc-169",
+                code: "LC 169",
+                title: "Majority Element",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/majority-element/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Boyer-Moore voting candidate & count cancellation: reset `candidate = num` whenever `count == 0`; increment on match, decrement otherwise."
+              },
+              {
+                id: "lc-75",
+                code: "LC 75",
+                title: "Sort Colors",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/sort-colors/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "3-way Dutch National Flag (`low = 0, mid = 0, high = n-1`): swap `0`s to `low++` (increment `mid++`), keep `1`s (`mid++`), swap `2`s to `high--` (re-evaluate new `nums[mid]`)."
+              },
+              {
+                id: "lc-229",
+                code: "LC 229",
+                title: "Majority Element II",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/majority-element-ii/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Extended Boyer-Moore with 2 candidates (`cand1, cand2`) and 2 counters (`cnt1, cnt2`), followed by a second verification pass to ensure frequencies strictly exceed `n / 3`."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 2,
+        shortTitle: "Day 2: Sliding Window",
+        title: "Day 2: Fixed & Variable Sliding Window",
+        subtitle: "Dynamic window invariants, frequency counters, and monotonic deque optimizations",
+        patterns: [
+          {
+            name: "Pattern 3: Fixed Window & Basic Variable Window",
+            trigger: "Contiguous subarray/substring asking for max/min length or smallest covering window.",
+            problems: [
+              {
+                id: "lc-1004",
+                code: "LC 1004",
+                title: "Max Consecutive Ones III",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/max-consecutive-ones-iii/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Expand `right` counting zeros; whenever `zeroCount > k`, shrink `left` until `zeroCount <= k` and track `max(ans, right - left + 1)`."
+              },
+              {
+                id: "lc-3",
+                code: "LC 3",
+                title: "Longest Substring Without Repeating Characters",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Last-seen index array of size 256 initialized to `-1`; if `lastSeen[s[right]] >= left`, jump `left = lastSeen[s[right]] + 1` in O(1)."
+              },
+              {
+                id: "lc-76",
+                code: "LC 76",
+                title: "Minimum Window Substring",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/minimum-window-substring/",
+                complexity: "Time: O(N + M) | Space: O(1)",
+                intuition: "Target frequency map + `formed` counter: expand `right` until all target chars are satisfied, then contract `left` greedily to record the minimum valid window."
+              }
+            ]
+          },
+          {
+            name: "Pattern 4: Monotonic Deque & Window Optimization",
+            trigger: "Fixed-size window aggregates, subarray counting with positive elements, or rolling window extrema.",
+            problems: [
+              {
+                id: "lc-643",
+                code: "LC 643",
+                title: "Maximum Average Subarray I",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/maximum-average-subarray-i/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Fixed-size window running sum: compute initial sum of first `k` elements, then slide by adding `nums[i]` and subtracting `nums[i - k]`."
+              },
+              {
+                id: "lc-713",
+                code: "LC 713",
+                title: "Subarray Product Less Than K",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/subarray-product-less-than-k/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "If `k <= 1` return 0. Maintain running `prod < k` by dividing out `nums[left++]`, then add `(right - left + 1)` valid subarrays ending at `right`."
+              },
+              {
+                id: "lc-239",
+                code: "LC 239",
+                title: "Sliding Window Maximum",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/sliding-window-maximum/",
+                complexity: "Time: O(N) | Space: O(K)",
+                intuition: "Monotonic decreasing deque storing indices: pop front if out of `[i - k + 1, i]`, pop back while `nums[dq.back()] <= nums[i]`, push `i`; front is window max."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 3,
+        shortTitle: "Day 3: Prefix & Hashing",
+        title: "Day 3: Prefix Sum, Hashing & Modulo Arithmetic",
+        subtitle: "Subarray target sums/XORs with negative numbers, remainders, and prefix-suffix folds",
+        patterns: [
+          {
+            name: "Pattern 5: Prefix Sum + Hash Map",
+            trigger: "Subarray sum equals K or divisible by K where negative numbers invalidate sliding window.",
+            problems: [
+              {
+                id: "lc-724",
+                code: "LC 724",
+                title: "Find Pivot Index",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/find-pivot-index/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Compute `totalSum` first, then scan left-to-right comparing `leftSum == totalSum - leftSum - nums[i]`."
+              },
+              {
+                id: "lc-560",
+                code: "LC 560",
+                title: "Subarray Sum Equals K",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/subarray-sum-equals-k/",
+                complexity: "Time: O(N) | Space: O(N)",
+                intuition: "Store `prefixSum` frequencies in `unordered_map` seeded with `mp[0] = 1`; add `mp[currSum - k]` at each step before updating `mp[currSum]++`."
+              },
+              {
+                id: "lc-523",
+                code: "LC 523",
+                title: "Continuous Subarray Sum",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/continuous-subarray-sum/",
+                complexity: "Time: O(N) | Space: O(K)",
+                intuition: "Store earliest index of `(prefixSum % k)` in map seeded with `mp[0] = -1`. If remainder repeats at index `i` with `i - mp[rem] >= 2`, return `true`."
+              }
+            ]
+          },
+          {
+            name: "Pattern 6: Prefix-Suffix & XOR Subarrays",
+            trigger: "Bidirectional array products without division, equal 0s/1s subarrays, or XOR target subarrays.",
+            problems: [
+              {
+                id: "lc-238",
+                code: "LC 238",
+                title: "Product of Array Except Self",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/product-of-array-except-self/",
+                complexity: "Time: O(N) | Space: O(1) extra",
+                intuition: "Left prefix product pass into result array, followed by a reverse pass multiplying by a running `rightSuffix` scalar."
+              },
+              {
+                id: "lc-525",
+                code: "LC 525",
+                title: "Contiguous Array",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/contiguous-array/",
+                complexity: "Time: O(N) | Space: O(N)",
+                intuition: "Treat `0` as `-1` and `1` as `+1`, then find the longest subarray with sum `0` by storing the first occurrence of each `prefixSum` in a hash map."
+              },
+              {
+                id: "ib-xor-k",
+                code: "IB / GFG",
+                title: "Count Subarrays with Given XOR",
+                difficulty: "Hard",
+                url: "https://www.geeksforgeeks.org/count-number-subarrays-given-xor/",
+                complexity: "Time: O(N) | Space: O(N)",
+                intuition: "Prefix XOR map seeded with `mp[0] = 1`: at each index, accumulate `mp[prefixXOR ^ K]` into count, then increment `mp[prefixXOR]`."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 4,
+        shortTitle: "Day 4: Kadane & Greedy",
+        title: "Day 4: Kadane's Algorithm & Greedy Array Passes",
+        subtitle: "Contiguous subarray extrema, sign-flipping products, and single-pass greedy invariants",
+        patterns: [
+          {
+            name: "Pattern 7: Kadane's Variants",
+            trigger: "Maximum or minimum contiguous subarray sum/product or single-buy/sell stock delta.",
+            problems: [
+              {
+                id: "lc-121",
+                code: "LC 121",
+                title: "Best Time to Buy and Sell Stock",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Track running `minPrice` seen so far and maximize `price - minPrice` at every day."
+              },
+              {
+                id: "lc-53",
+                code: "LC 53",
+                title: "Maximum Subarray",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/maximum-subarray/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Kadane's rule: reset `currentSum = 0` whenever it drops `< 0` (or `curr = max(nums[i], curr + nums[i])`) and update `globalMax`."
+              },
+              {
+                id: "lc-152",
+                code: "LC 152",
+                title: "Maximum Product Subarray",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/maximum-product-subarray/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Track both `currMax` and `currMin` (swapping when `nums[i] < 0`), or compute prefix and suffix products resetting to `1` on `0`."
+              }
+            ]
+          },
+          {
+            name: "Pattern 8: Bidirectional Greedy & Jump Mechanics",
+            trigger: "Multi-transaction profit accumulation, reachability frontiers, and circular tour deficits.",
+            problems: [
+              {
+                id: "lc-122",
+                code: "LC 122",
+                title: "Best Time to Buy and Sell Stock II",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Greedy valley-to-peak equivalence: sum every positive consecutive slope `max(0, prices[i] - prices[i - 1])`."
+              },
+              {
+                id: "lc-55",
+                code: "LC 55",
+                title: "Jump Game",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/jump-game/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Track `maxReachable` index greedily: if at any `i > maxReachable`, return `false`; otherwise update `maxReachable = max(maxReachable, i + nums[i])`."
+              },
+              {
+                id: "lc-134",
+                code: "LC 134",
+                title: "Gas Station",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/gas-station/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "If `totalGas < totalCost` return `-1`. Otherwise, whenever running `tank < 0` at index `i`, reset `start = i + 1` and `tank = 0`."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 5,
+        shortTitle: "Day 5: Binary Search",
+        title: "Day 5: Binary Search on Arrays & Answer Space",
+        subtitle: "Rotated sorted arrays, local peaks, monotonic answer spaces, and median partitioning",
+        patterns: [
+          {
+            name: "Pattern 9: Rotated & Peak Binary Search",
+            trigger: "O(log N) search in rotated sorted arrays or finding local maxima without sorting.",
+            problems: [
+              {
+                id: "lc-153",
+                code: "LC 153",
+                title: "Find Minimum in Rotated Sorted Array",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+                complexity: "Time: O(log N) | Space: O(1)",
+                intuition: "Compare `nums[mid]` with `nums[high]`: if `nums[mid] > nums[high]`, min is in `[mid + 1, high]`; else min is in `[low, mid]`."
+              },
+              {
+                id: "lc-33",
+                code: "LC 33",
+                title: "Search in Rotated Sorted Array",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+                complexity: "Time: O(log N) | Space: O(1)",
+                intuition: "At least one half `[low..mid]` or `[mid..high]` is guaranteed sorted. Check if `target` lies within the sorted half's bounds to discard the other half."
+              },
+              {
+                id: "lc-162",
+                code: "LC 162",
+                title: "Find Peak Element",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/find-peak-element/",
+                complexity: "Time: O(log N) | Space: O(1)",
+                intuition: "Move toward the ascending slope: if `nums[mid] < nums[mid + 1]`, a peak must exist on the right (`low = mid + 1`), else `high = mid`."
+              }
+            ]
+          },
+          {
+            name: "Pattern 10: Binary Search on Answer & Two Sorted Arrays",
+            trigger: "Min-max capacity allocation problems or logarithmic median/k-th element across two sorted arrays.",
+            problems: [
+              {
+                id: "lc-875",
+                code: "LC 875",
+                title: "Koko Eating Bananas",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/koko-eating-bananas/",
+                complexity: "Time: O(N log M) | Space: O(1)",
+                intuition: "Binary search eating speed `k` in `[1, max(piles)]` using monotonic ceiling-division hours check `sum((p + k - 1) / k) <= h`."
+              },
+              {
+                id: "lc-1011",
+                code: "LC 1011",
+                title: "Allocate Minimum Pages / Capacity To Ship Packages",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+                complexity: "Time: O(N log S) | Space: O(1)",
+                intuition: "Binary search ship capacity in `[max(weights), sum(weights)]`, greedily packing contiguous weights to count required days `<= days`."
+              },
+              {
+                id: "lc-4",
+                code: "LC 4",
+                title: "Median of Two Sorted Arrays",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+                complexity: "Time: O(log(min(M,N))) | Space: O(1)",
+                intuition: "Binary search cut `i` on the smaller array (`j = (m + n + 1)/2 - i`) until cross-boundary condition `l1 <= r2 && l2 <= r1` holds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 6,
+        shortTitle: "Day 6: Intervals & Cyclic",
+        title: "Day 6: Intervals, Merging & In-Place Index Marking",
+        subtitle: "Greedy interval scheduling and O(1) extra-space cyclic/negation index hashing",
+        patterns: [
+          {
+            name: "Pattern 11: Intervals & Sweep Line",
+            trigger: "Overlapping time ranges, inserting into sorted intervals, or minimum interval removals.",
+            problems: [
+              {
+                id: "lc-56",
+                code: "LC 56",
+                title: "Merge Intervals",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/merge-intervals/",
+                complexity: "Time: O(N log N) | Space: O(N)",
+                intuition: "Sort intervals by start time; merge `curr` into `merged.back()` whenever `curr[0] <= merged.back()[1]` via `max(end1, end2)`."
+              },
+              {
+                id: "lc-57",
+                code: "LC 57",
+                title: "Insert Interval",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/insert-interval/",
+                complexity: "Time: O(N) | Space: O(N)",
+                intuition: "3 linear phases: (1) push intervals ending `< newInterval[0]`; (2) merge all intervals with `start <= newInterval[1]`; (3) push merged and remaining intervals."
+              },
+              {
+                id: "lc-435",
+                code: "LC 435",
+                title: "Non-overlapping Intervals",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/non-overlapping-intervals/",
+                complexity: "Time: O(N log N) | Space: O(1)",
+                intuition: "Greedy interval scheduling: sort by end time ascending to always keep the interval that finishes earliest and leaves maximum room."
+              }
+            ]
+          },
+          {
+            name: "Pattern 12: Cyclic Sort & Index Negation (O(1) Space)",
+            trigger: "Values constrained to [1, N] or [0, N] requiring duplicate/missing detection in O(1) space.",
+            problems: [
+              {
+                id: "lc-268",
+                code: "LC 268",
+                title: "Missing Number",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/missing-number/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "XOR all indices `[0..n]` with all array elements `nums[0..n-1]`; matching pairs cancel to `0`, leaving the missing number overflow-free."
+              },
+              {
+                id: "lc-442",
+                code: "LC 442",
+                title: "Find All Duplicates in an Array",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Use `idx = abs(nums[i]) - 1`: if `nums[idx] < 0`, `abs(nums[i])` is a duplicate; otherwise negate `nums[idx] *= -1`."
+              },
+              {
+                id: "lc-41",
+                code: "LC 41",
+                title: "First Missing Positive",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/first-missing-positive/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Cyclic placement: `while (nums[i] >= 1 && nums[i] <= n && nums[nums[i]-1] != nums[i]) swap(nums[i], nums[nums[i]-1])`; first `nums[i] != i + 1` gives `i + 1`."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: 7,
+        shortTitle: "Day 7: Matrix & Classics",
+        title: "Day 7: 2D Matrix Manipulation, Next Permutation & Inversion Count",
+        subtitle: "In-place 2D transformations, lexicographic permutations, and divide-and-conquer counting",
+        patterns: [
+          {
+            name: "Pattern 13: 2D Matrix In-Place & Traversal",
+            trigger: "Spiral boundary peeling, 90-degree matrix rotation, or O(1) space zero propagation.",
+            problems: [
+              {
+                id: "lc-54",
+                code: "LC 54",
+                title: "Spiral Matrix",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/spiral-matrix/",
+                complexity: "Time: O(M·N) | Space: O(1)",
+                intuition: "Maintain 4 shrinking boundaries (`top, bottom, left, right`) and check boundary crossing before bottom and left traversals."
+              },
+              {
+                id: "lc-48",
+                code: "LC 48",
+                title: "Rotate Image",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/rotate-image/",
+                complexity: "Time: O(N²) | Space: O(1)",
+                intuition: "Transpose matrix across main diagonal (`swap(matrix[i][j], matrix[j][i])` for `j > i`), then reverse each row."
+              },
+              {
+                id: "lc-73",
+                code: "LC 73",
+                title: "Set Matrix Zeroes",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/set-matrix-zeroes/",
+                complexity: "Time: O(M·N) | Space: O(1)",
+                intuition: "Use first row and first column as in-place marker flags plus a separate `col0` boolean so `matrix[0][0]` doesn't collide."
+              }
+            ]
+          },
+          {
+            name: "Pattern 14: Lexicographic & Divide-and-Conquer Classics",
+            trigger: "In-place lexicographic ordering, backward two-pointer merging, and cross-half inversion counting.",
+            problems: [
+              {
+                id: "lc-31",
+                code: "LC 31",
+                title: "Next Permutation",
+                difficulty: "Medium",
+                url: "https://leetcode.com/problems/next-permutation/",
+                complexity: "Time: O(N) | Space: O(1)",
+                intuition: "Find rightmost dip `i` (`nums[i] < nums[i+1]`), swap with smallest element `> nums[i]` on its right, and reverse suffix `nums[i+1..n-1]`."
+              },
+              {
+                id: "lc-88",
+                code: "LC 88",
+                title: "Merge Sorted Array In-Place",
+                difficulty: "Easy",
+                url: "https://leetcode.com/problems/merge-sorted-array/",
+                complexity: "Time: O(M + N) | Space: O(1)",
+                intuition: "Fill `nums1` from the back (`k = m + n - 1`) comparing largest elements `nums1[i]` and `nums2[j]` so unread values are never overwritten."
+              },
+              {
+                id: "lc-493",
+                code: "LC 493",
+                title: "Count Inversions / Reverse Pairs",
+                difficulty: "Hard",
+                url: "https://leetcode.com/problems/reverse-pairs/",
+                complexity: "Time: O(N log N) | Space: O(N)",
+                intuition: "Modified Merge Sort: before merging two sorted halves `[low..mid]` and `[mid+1..high]`, use two pointers to count cross-half pairs satisfying `nums[i] > 2LL * nums[j]`."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "dsa_array_7day_sprint_v2";
+    const THEME_KEY = "dsa_array_7day_theme";
+
+    let state = {
+      completed: {},      // { "lc-283": true }
+      notes: {},          // { "lc-283": "Watch out for all-zero edge case" }
+      expandedHints: {},  // { "lc-283": true }
+      activeDay: "All",   // "All" | 1..7
+      activeDiff: "All",  // "All" | "Easy" | "Medium" | "Hard"
+      searchQuery: "",
+      allExpanded: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.completed = parsed.completed || {};
+          state.notes = parsed.notes || {};
+        }
+      } catch (err) {
+        console.warn("Unable to read localStorage:", err);
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            completed: state.completed,
+            notes: state.notes
+          })
+        );
+      } catch (err) {
+        console.warn("Unable to write localStorage:", err);
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTION HANDLERS
+    // =========================================================================
+    function toggleProblem(id) {
+      if (state.completed[id]) {
+        delete state.completed[id];
+      } else {
+        state.completed[id] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function updateProblemNote(id, value) {
+      const trimmed = value;
+      if (trimmed.trim() === "") {
+        delete state.notes[id];
+      } else {
+        state.notes[id] = trimmed;
+      }
+      saveState();
+    }
+
+    function toggleHint(id) {
+      state.expandedHints[id] = !state.expandedHints[id];
+      renderChecklist();
+    }
+
+    function toggleAllHints() {
+      state.allExpanded = !state.allExpanded;
+      SPRINT_DATA.forEach(d => {
+        d.patterns.forEach(pat => {
+          pat.problems.forEach(prob => {
+            state.expandedHints[prob.id] = state.allExpanded;
+          });
+        });
+      });
+      document.getElementById("toggle-hints-label").textContent = state.allExpanded
+        ? "Collapse All Hints"
+        : "Expand All Hints";
+      renderChecklist();
+    }
+
+    function setActiveDay(day) {
+      state.activeDay = day;
+      renderDayTabs();
+      renderStats();
+      renderChecklist();
+    }
+
+    function setDifficultyFilter(diff) {
+      state.activeDiff = diff;
+      renderDifficultyFilters();
+      renderChecklist();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderChecklist();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmResetProgress() {
+      state.completed = {};
+      saveState();
+      closeResetModal();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. TIME-BOX COUNTDOWN TIMER (15m / 25m + WEB AUDIO CHIME)
+    // =========================================================================
+    let timerModeMinutes = 15;
+    let remainingSeconds = timerModeMinutes * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function playCompletionChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 triad
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.52);
+        });
+      } catch (e) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60).toString().padStart(2, "0");
+      const s = (secs % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function setTimerMode(mins) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerModeMinutes = mins;
+      remainingSeconds = mins * 60;
+
+      const btn15 = document.getElementById("mode-15-btn");
+      const btn25 = document.getElementById("mode-25-btn");
+      if (mins === 15) {
+        btn15.className = "px-1.5 py-0.5 rounded-md font-semibold bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-xs transition";
+        btn25.className = "px-1.5 py-0.5 rounded-md font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        btn25.className = "px-1.5 py-0.5 rounded-md font-semibold bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-xs transition";
+        btn15.className = "px-1.5 py-0.5 rounded-md font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition";
+      }
+
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const dot = document.getElementById("timer-dot");
+      const ring = document.getElementById("timer-ring");
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 120 && remainingSeconds > 0) {
+        display.className = "font-mono text-sm font-bold tracking-wider text-amber-500 dark:text-amber-400 tabular-nums px-1";
+      } else if (remainingSeconds === 0) {
+        display.className = "font-mono text-sm font-bold tracking-wider text-rose-500 tabular-nums px-1";
+      } else {
+        display.className = "font-mono text-sm font-bold tracking-wider text-slate-800 dark:text-zinc-100 tabular-nums px-1";
+      }
+
+      if (isTimerRunning) {
+        dot.classList.replace("bg-emerald-500", "bg-indigo-500");
+        ring.classList.remove("hidden");
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+      } else {
+        dot.classList.replace("bg-indigo-500", "bg-emerald-500");
+        ring.classList.add("hidden");
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+      }
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      } else {
+        if (remainingSeconds === 0) {
+          remainingSeconds = timerModeMinutes * 60;
+        }
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            updateTimerUI();
+            playCompletionChime();
+            showToast(`${timerModeMinutes}-minute time-box complete! Open the Intuition hint, study the optimal approach, and code cleanly.`);
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = timerModeMinutes * 60;
+      updateTimerUI();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+    }
+
+    function hideToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("hidden");
+      toast.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function getDifficultyBadgeClasses(diff) {
+      switch (diff) {
+        case "Easy":
+          return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25";
+        case "Medium":
+          return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/25";
+        case "Hard":
+          return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25";
+        default:
+          return "bg-slate-500/10 text-slate-600 dark:text-zinc-400 border-slate-500/20";
+      }
+    }
+
+    function renderStats() {
+      let total = 0;
+      let solved = 0;
+
+      const counts = {
+        Easy: { total: 0, solved: 0 },
+        Medium: { total: 0, solved: 0 },
+        Hard: { total: 0, solved: 0 }
+      };
+
+      const dayStatsHtml = [];
+
+      SPRINT_DATA.forEach(dayObj => {
+        let dayTotal = 0;
+        let daySolved = 0;
+
+        dayObj.patterns.forEach(pat => {
+          pat.problems.forEach(p => {
+            total++;
+            dayTotal++;
+            if (counts[p.difficulty]) counts[p.difficulty].total++;
+
+            if (state.completed[p.id]) {
+              solved++;
+              daySolved++;
+              if (counts[p.difficulty]) counts[p.difficulty].solved++;
+            }
+          });
+        });
+
+        const dayPct = Math.round((daySolved / dayTotal) * 100);
+        const isDone = daySolved === dayTotal;
+        const isSelected = state.activeDay === dayObj.day;
+
+        dayStatsHtml.push(`
+          <button onclick="setActiveDay(${dayObj.day})" class="text-left p-2.5 rounded-xl border transition-all ${
+            isSelected
+              ? "border-indigo-500/60 bg-indigo-500/5 dark:bg-indigo-500/10 ring-1 ring-indigo-500/30"
+              : "border-slate-200/70 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 bg-slate-50/50 dark:bg-zinc-950/40"
+          }">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-700 dark:text-zinc-200">Day ${dayObj.day}</span>
+              <span class="font-mono text-[11px] ${isDone ? "text-emerald-500 font-bold" : "text-slate-500 dark:text-zinc-400"}">
+                ${daySolved}/${dayTotal}
+              </span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300 ${isDone ? "bg-emerald-500" : "bg-indigo-500"}" style="width: ${dayPct}%"></div>
+            </div>
+          </button>
+        `);
+      });
+
+      const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
+      document.getElementById("overall-badge").textContent = `${solved} / ${total} Solved`;
+      document.getElementById("overall-percent").textContent = `${pct}%`;
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+      document.getElementById("day-mini-stats").innerHTML = dayStatsHtml.join("");
+
+      document.getElementById("diff-breakdown").innerHTML = `
+        <span class="px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          Easy ${counts.Easy.solved}/${counts.Easy.total}
+        </span>
+        <span class="px-2 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+          Med ${counts.Medium.solved}/${counts.Medium.total}
+        </span>
+        <span class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+          Hard ${counts.Hard.solved}/${counts.Hard.total}
+        </span>
+      `;
+    }
+
+    function renderDayTabs() {
+      let totalSolved = 0;
+      let totalCount = 0;
+
+      const dayTabsData = SPRINT_DATA.map(d => {
+        let s = 0;
+        let t = 0;
+        d.patterns.forEach(p =>
+          p.problems.forEach(prob => {
+            t++;
+            totalCount++;
+            if (state.completed[prob.id]) {
+              s++;
+              totalSolved++;
+            }
+          })
+        );
+        return {
+          id: d.day,
+          label: d.shortTitle,
+          badge: `${s}/${t}`,
+          complete: s === t
+        };
+      });
+
+      const allTabs = [
+        {
+          id: "All",
+          label: "All 7 Days",
+          badge: `${totalSolved}/${totalCount}`,
+          complete: totalSolved === totalCount
+        },
+        ...dayTabsData
+      ];
+
+      const html = allTabs
+        .map(tab => {
+          const active = state.activeDay === tab.id;
+          const idParam = typeof tab.id === "string" ? `'${tab.id}'` : tab.id;
+          return `
+            <button onclick="setActiveDay(${idParam})"
+              class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold transition-all border inline-flex items-center gap-2 ${
+                active
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20"
+                  : "bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-zinc-800 hover:text-slate-900 dark:hover:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-800/80"
+              }">
+              <span>${tab.label}</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
+                active
+                  ? "bg-white/20 text-white"
+                  : tab.complete
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                  : "bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400"
+              }">
+                ${tab.badge}
+              </span>
+            </button>
+          `;
+        })
+        .join("");
+
+      document.getElementById("day-tabs").innerHTML = html;
+    }
+
+    function renderDifficultyFilters() {
+      const buttons = document.querySelectorAll(".diff-btn");
+      buttons.forEach(btn => {
+        const diff = btn.getAttribute("data-diff");
+        const active = state.activeDiff === diff;
+        if (active) {
+          btn.className =
+            "diff-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm transition-all";
+        } else {
+          btn.className =
+            "diff-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 transition-all";
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      const filteredDays =
+        state.activeDay === "All"
+          ? SPRINT_DATA
+          : SPRINT_DATA.filter(d => d.day === state.activeDay);
+
+      let html = "";
+      let globalCounter = 0;
+
+      // Compute starting index per day so problem numbers stay 1..42
+      const dayStartIndex = {};
+      let runningIdx = 1;
+      SPRINT_DATA.forEach(d => {
+        dayStartIndex[d.day] = runningIdx;
+        d.patterns.forEach(p => (runningIdx += p.problems.length));
+      });
+
+      filteredDays.forEach(dayObj => {
+        let localProblemNumber = dayStartIndex[dayObj.day];
+
+        const matchingPatterns = dayObj.patterns
+          .map(pattern => {
+            const patternMatchesSearch =
+              state.searchQuery !== "" &&
+              pattern.name.toLowerCase().includes(state.searchQuery);
+
+            const filteredProblems = pattern.problems
+              .map(p => {
+                const assignedNum = localProblemNumber++;
+                return { ...p, number: assignedNum };
+              })
+              .filter(p => {
+                const diffOk =
+                  state.activeDiff === "All" || p.difficulty === state.activeDiff;
+                if (!diffOk) return false;
+
+                if (state.searchQuery === "") return true;
+                return (
+                  patternMatchesSearch ||
+                  p.title.toLowerCase().includes(state.searchQuery) ||
+                  p.code.toLowerCase().includes(state.searchQuery) ||
+                  p.intuition.toLowerCase().includes(state.searchQuery)
+                );
+              });
+
+            return { ...pattern, problems: filteredProblems };
+          })
+          .filter(pattern => pattern.problems.length > 0);
+
+        if (matchingPatterns.length === 0) return;
+
+        html += `
+          <div class="space-y-4">
+            <!-- Day Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 pb-2 border-b border-slate-200 dark:border-zinc-800">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">${dayObj.title}</h2>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">${dayObj.subtitle}</p>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400 dark:text-zinc-500">6 Problems &bull; ~2–2.5 Hrs</span>
+            </div>
+
+            <!-- 2 Patterns Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              ${matchingPatterns
+                .map(pattern => {
+                  const patSolved = pattern.problems.filter(p => state.completed[p.id]).length;
+                  return `
+                  <div class="rounded-2xl border border-slate-200 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+                    <div>
+                      <!-- Pattern Header -->
+                      <div class="mb-4">
+                        <div class="flex items-center justify-between gap-2">
+                          <h3 class="text-sm font-bold text-slate-900 dark:text-zinc-100">${pattern.name}</h3>
+                          <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 flex-shrink-0">
+                            ${patSolved}/${pattern.problems.length}
+                          </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed bg-slate-50 dark:bg-zinc-950/60 p-2.5 rounded-xl border border-slate-100 dark:border-zinc-800/70">
+                          <span class="font-semibold text-indigo-600 dark:text-indigo-400">Trigger:</span> ${pattern.trigger}
+                        </p>
+                      </div>
+
+                      <!-- Problem Cards List -->
+                      <div class="space-y-3">
+                        ${pattern.problems
+                          .map(prob => {
+                            const isChecked = !!state.completed[prob.id];
+                            const isExpanded = !!state.expandedHints[prob.id];
+                            const userNote = state.notes[prob.id] || "";
+                            const badgeClass = getDifficultyBadgeClasses(prob.difficulty);
+
+                            return `
+                            <div class="rounded-xl border transition-all duration-200 ${
+                              isChecked
+                                ? "border-emerald-500/35 bg-emerald-500/[0.03] dark:bg-emerald-500/[0.04]"
+                                : "border-slate-200/80 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/50 hover:border-slate-300 dark:hover:border-zinc-700"
+                            }">
+                              <div class="p-3.5 flex items-start gap-3">
+                                <!-- Checkbox -->
+                                <button
+                                  onclick="toggleProblem('${prob.id}')"
+                                  aria-label="Mark ${escapeHtml(prob.title)} as solved"
+                                  class="mt-0.5 w-5 h-5 rounded-lg flex-shrink-0 flex items-center justify-center border transition-all ${
+                                    isChecked
+                                      ? "bg-emerald-500 border-emerald-500 text-white shadow-sm shadow-emerald-500/30"
+                                      : "border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-indigo-500"
+                                  }">
+                                  ${
+                                    isChecked
+                                      ? `<svg class="w-3.5 h-3.5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>`
+                                      : ""
+                                  }
+                                </button>
+
+                                <!-- Problem Details -->
+                                <div class="flex-1 min-w-0">
+                                  <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-[11px] text-slate-400 dark:text-zinc-500 select-none">#${prob.number}</span>
+                                    <a href="${prob.url}" target="_blank" rel="noopener noreferrer"
+                                      title="Open ${escapeHtml(prob.title)} in new tab"
+                                      class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-indigo-500 hover:text-white dark:hover:bg-indigo-600 transition-colors">
+                                      ${prob.code}
+                                    </a>
+                                    <a href="${prob.url}" target="_blank" rel="noopener noreferrer"
+                                      class="text-sm font-semibold transition-colors inline-flex items-center gap-1 group ${
+                                        isChecked
+                                          ? "line-through text-slate-400 dark:text-zinc-500"
+                                          : "text-slate-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400"
+                                      }">
+                                      <span>${prob.title}</span>
+                                      <svg class="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                      </svg>
+                                    </a>
+                                  </div>
+
+                                  <!-- Bottom Row: Difficulty + Complexity + Drawer Toggle -->
+                                  <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                      <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border ${badgeClass}">
+                                        ${prob.difficulty}
+                                      </span>
+                                      <span class="text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+                                        ${prob.complexity}
+                                      </span>
+                                    </div>
+
+                                    <button onclick="toggleHint('${prob.id}')"
+                                      class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 inline-flex items-center gap-1 py-0.5 px-1.5 rounded-md hover:bg-indigo-500/10 transition-colors">
+                                      <span>${isExpanded ? "Hide Hint & Notes" : userNote ? "Hint & Note •" : "Intuition & Notes"}</span>
+                                      <svg class="w-3 h-3 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                      </svg>
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Expandable Intuition & Personal Notes Drawer -->
+                              ${
+                                isExpanded
+                                  ? `<div class="px-3.5 pb-3.5 pt-0 space-y-2.5">
+                                      <div class="p-3 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                                        <span class="font-semibold text-slate-800 dark:text-zinc-100">Optimal Intuition: </span>${prob.intuition}
+                                      </div>
+                                      <div>
+                                        <label class="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 mb-1">
+                                          Personal Edge-Case / Mistake Note (auto-saved):
+                                        </label>
+                                        <input
+                                          type="text"
+                                          value="${escapeHtml(userNote)}"
+                                          oninput="updateProblemNote('${prob.id}', this.value)"
+                                          placeholder="e.g., Remember long long overflow on prefix sum, or duplicate skip..."
+                                          class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 text-slate-800 dark:text-zinc-200 placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                        />
+                                      </div>
+                                    </div>`
+                                  : ""
+                              }
+                            </div>
+                          `;
+                          })
+                          .join("")}
+                      </div>
+                    </div>
+                  </div>
+                `;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-zinc-800">
+            <p class="text-sm font-medium text-slate-600 dark:text-zinc-400">No problems match your current Day, Difficulty, or Search filters.</p>
+            <div class="mt-3 flex items-center justify-center gap-2">
+              <button onclick="setActiveDay('All'); setDifficultyFilter('All'); clearSearch();" class="px-4 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white">
+                Reset All Filters
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderDayTabs();
+      renderDifficultyFilters();
+      renderChecklist();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateTimerUI();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
